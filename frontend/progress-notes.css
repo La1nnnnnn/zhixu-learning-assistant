@@ -1,0 +1,14 @@
+.progress-notes-root{padding:24px;background:#fffcef;border:2px solid #29243d;box-shadow:4px 4px #bca9ca;color:#29243d}
+.progress-notes-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.progress-notes-head h2{margin:0;font-size:21px}
+.progress-notes-badge{font-size:11px;border:1px solid #9b87ac;background:#e9dff1;padding:4px 9px;color:#725888}
+.progress-notes-context{font-size:13px;color:#796783;line-height:1.8;overflow-wrap:anywhere;margin:14px 0}
+.progress-notes-label{display:block;font-size:13px;font-weight:600;margin:18px 0 10px}
+.progress-notes-editor{display:block;width:100%;resize:vertical;min-height:180px;max-height:600px;box-sizing:border-box;border:2px solid #b29bc2;background:#fffdf7;padding:14px;font:14px/1.85 "Microsoft YaHei",sans-serif;color:#29243d;border-radius:0}
+.progress-notes-editor:focus{outline:2px solid #a482bd;outline-offset:3px}.progress-notes-editor:disabled{background:#f0ebef;color:#8a7b91;cursor:not-allowed}
+.progress-notes-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:12px;font-size:12px;line-height:1.8}.progress-notes-status{color:#7b6b86;overflow-wrap:anywhere}.progress-notes-status[data-state="saved"]{color:#49714f}.progress-notes-status[data-state="error"]{color:#a04d43}.progress-notes-status[data-state="saving"]{color:#806593}
+.progress-notes-count{white-space:nowrap;color:#8a7994}.progress-notes-count[data-invalid="true"]{color:#a04d43}
+.progress-notes-recovery,.progress-notes-storage{margin:12px 0 0;padding:10px 12px;font-size:12px;line-height:1.8;border:1px solid #b6a0c3;background:#eee4f5;color:#775d8c}.progress-notes-storage{border-color:#baa16b;background:#f9efd9;color:#8a6c35}
+.progress-notes-recovery[hidden],.progress-notes-storage[hidden],.progress-notes-retry[hidden]{display:none}
+.progress-notes-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.progress-notes-save,.progress-notes-retry{border:2px solid #29243d;background:#795795;color:#fff9ef;border-radius:0;padding:8px 14px;font-size:12px;box-shadow:3px 3px #29243d;cursor:pointer}.progress-notes-retry{background:#f3e6c6;color:#6f542d}.progress-notes-save:disabled,.progress-notes-retry:disabled{opacity:.5;cursor:default;box-shadow:none}.progress-notes-save:focus-visible,.progress-notes-retry:focus-visible{outline:3px solid #a984c0;outline-offset:4px}
+.progress-notes-hint{font-size:11px;color:#8b7b95;line-height:1.8;margin:14px 0 0}
+@media(max-width:640px){.progress-notes-root{padding:18px}.progress-notes-head h2{font-size:19px}.progress-notes-footer{gap:8px;flex-wrap:wrap}.progress-notes-editor{min-height:210px;font-size:14px}.progress-notes-hint{font-size:11px}}

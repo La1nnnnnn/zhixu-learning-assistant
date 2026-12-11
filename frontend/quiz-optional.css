@@ -1,0 +1,4 @@
+.quiz-question.quiz-optional{border-color:#a18ab4;background:#fbf6ed}
+.quiz-optional-note{padding:10px 12px;background:#eee5f4;border-left:3px solid #9476a9;color:#6f587e;font-size:13px;line-height:1.8}
+.quiz-verdict.skipped{color:#756b80}.quiz-grade-skipped{border-left:6px solid #b3a8bf}
+.quiz-reviewed-answer.skipped{background:#f0edf3!important;border-color:#aaa0b5!important;color:#756b80}

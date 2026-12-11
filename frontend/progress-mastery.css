@@ -1,0 +1,44 @@
+.progress-mastery{margin:28px 0;background:#fffcef;border:2px solid #29243d;box-shadow:5px 5px #bdaccb;padding:24px;min-width:0;color:#29243d}
+.progress-mastery-heading h2{font:700 23px/1.5 "Microsoft YaHei",sans-serif;margin:5px 0 10px}
+.progress-mastery-eyebrow{font-size:10px;letter-spacing:1.5px;color:#816497}
+.progress-mastery-note{font:13px/1.8 "Microsoft YaHei",sans-serif;color:#74667e;margin:8px 0;overflow-wrap:anywhere}
+.progress-mastery-counts{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}
+.progress-mastery-counts>div{display:flex;align-items:baseline;gap:9px;padding:9px 15px;background:#eee5f3;border:1px solid #bea8cc}
+.progress-mastery-counts b{font:700 24px Consolas,monospace;color:#765297}.progress-mastery-counts span{font-size:12px;color:#74627f}
+.progress-mastery-section{border-top:1px dashed #bba5c9;padding:20px 0 0;margin:24px 0 0;min-width:0}
+.progress-mastery-section h3{font:700 17px/1.5 "Microsoft YaHei",sans-serif;margin:0 0 6px}
+.progress-mastery-empty{padding:18px;background:#f5f0e1;border:1px dashed #b7a582;color:#7e6a76;font:13px/1.9 "Microsoft YaHei",sans-serif;margin:14px 0}
+.progress-mastery-picker{border:1px solid #cbb8d7;background:#f5eff8;padding:10px 12px;margin:16px 0 0}
+.progress-mastery-picker>summary{font-size:13px;color:#745184;cursor:pointer}
+.progress-mastery-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;max-height:330px;overflow:auto;padding:2px}
+.progress-mastery-choice{display:flex;align-items:flex-start;gap:9px;padding:9px;border:1px solid #d6c8df;background:#fffcef;min-width:0;cursor:pointer}
+.progress-mastery-choice:has(input:checked){background:#e6daee;border-color:#9876b0}
+.progress-mastery-choice:has(input:disabled):not(:has(input:checked)){opacity:.6;cursor:default}
+.progress-mastery-choice input{accent-color:#765297;margin:4px 0 0;flex-shrink:0}
+.progress-mastery-choice strong{display:block;font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.progress-mastery-choice small{display:block;font-size:11px;line-height:1.7;color:#83718d;overflow-wrap:anywhere}
+.progress-mastery-choice input:focus-visible,.progress-mastery-retry:focus-visible{outline:3px solid #ab7fce;outline-offset:3px}
+.progress-mastery-chart{height:380px;width:100%;min-width:0}
+.progress-mastery-mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin:16px 0;padding:14px;border:1px solid #c5b5ce;background:#f6f0f9}
+.progress-mastery-mini>strong{font-size:13px;overflow-wrap:anywhere}.progress-mastery-mini>b{grid-column:2;grid-row:1/3;align-self:center;color:#806097;font-family:Consolas,monospace}
+.progress-mastery-origin{display:block;font:11px/1.8 "Microsoft YaHei",sans-serif;color:#87718e;overflow-wrap:anywhere}
+.progress-mastery-mini>.progress-mastery-origin{grid-column:1;grid-row:2}
+.progress-mastery-bar{width:100%;height:7px;background:#e1d6e8;overflow:hidden;border:1px solid #c9b6d4}
+.progress-mastery-bar>span{display:block;height:100%;background:#9676ab}
+.progress-mastery-mini>.progress-mastery-bar{grid-column:1/-1;margin-top:8px}
+.progress-mastery-weak-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0}
+.progress-mastery-weak-item{border:1px solid #c6b18d;background:#f8efdc;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.progress-mastery-weak-item strong{font-size:13px;overflow-wrap:anywhere}.progress-mastery-score{font:700 20px/1.6 Consolas,monospace;color:#8a673b}
+.progress-mastery-weak-item>.progress-mastery-bar,.progress-mastery-weak-item>.progress-mastery-note{grid-column:1/-1;margin:0}
+.progress-mastery-weak-item .progress-mastery-bar>span{background:#b19060}
+.progress-mastery-table-wrap{width:100%;overflow:auto;margin:16px 0 0}
+.progress-mastery-table{width:100%;border-collapse:collapse;text-align:left;font:12px/1.7 "Microsoft YaHei",sans-serif}
+.progress-mastery-table caption{text-align:left;color:#84728f;font-size:11px;padding:0 0 9px}
+.progress-mastery-table th,.progress-mastery-table td{padding:11px 12px;border:1px solid #cbbbd5;vertical-align:top}
+.progress-mastery-table th{background:#e9dfef;font-weight:600;white-space:nowrap}.progress-mastery-table td{background:#fffdf6}
+.progress-mastery-table td:first-child{min-width:170px;max-width:280px;overflow-wrap:anywhere}.progress-mastery-table td:not(:first-child){white-space:nowrap}
+.progress-mastery-footnote{font:11px/1.9 "Microsoft YaHei",sans-serif;color:#8a7991;margin:18px 0 0;overflow-wrap:anywhere}
+.progress-mastery-footnote+.progress-mastery-footnote{margin-top:5px}
+.progress-mastery-error{font:13px/1.8 "Microsoft YaHei",sans-serif;color:#a14a54;overflow-wrap:anywhere}
+.progress-mastery-retry{background:#f2e7ca;color:#29243d;border:2px solid #29243d;box-shadow:3px 3px #29243d;padding:8px 14px;font:600 13px "Microsoft YaHei",sans-serif;cursor:pointer}
+@media(max-width:650px){.progress-mastery{padding:18px;margin:22px 0}.progress-mastery-counts{gap:8px}.progress-mastery-counts>div{padding:7px 10px;gap:6px}.progress-mastery-counts b{font-size:20px}.progress-mastery-counts span{font-size:11px}.progress-mastery-options,.progress-mastery-weak-list{grid-template-columns:1fr}.progress-mastery-chart{height:360px}.progress-mastery-table td:first-child{min-width:135px}.progress-mastery-table th,.progress-mastery-table td{padding:9px}.progress-mastery-mini{padding:12px}}

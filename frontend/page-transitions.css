@@ -1,0 +1,8 @@
+.zhixu-transition-overlay{position:fixed;z-index:8;overflow:hidden;pointer-events:none;contain:strict;isolation:isolate}
+.zhixu-transition-row{position:absolute;left:0;width:100%;height:calc(100% / 12 + 1px);background:var(--zhixu-transition-color,#d9cbe5);transform:translateX(-100%);will-change:transform;backface-visibility:hidden}
+.zhixu-transition-star{position:absolute;width:24px;height:24px;right:-12px;top:50%;transform:translateY(-50%);overflow:visible;pointer-events:none;opacity:0}
+.zhixu-transition-revealing .zhixu-transition-star{left:-12px;right:auto}
+.zhixu-transition-star-face{fill:var(--zhixu-transition-star-ink,#927036)}
+.zhixu-transition-star-shadow{fill:var(--zhixu-transition-star-shadow,#c7b17d)}
+.zhixu-transition-panel{will-change:opacity,transform;transition:none!important}
+@media(prefers-reduced-motion:reduce){.zhixu-transition-row,.zhixu-transition-panel{will-change:auto}}

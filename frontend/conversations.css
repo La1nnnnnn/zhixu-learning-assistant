@@ -1,0 +1,22 @@
+#history-list[hidden]{display:none}
+#history-list{max-height:300px;padding:12px 0}
+.conversation-history-hint{margin:0 0 10px;color:var(--muted);font-size:12px}
+.conversation-history-row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:8px;margin:8px 0;background:var(--paper)}
+#history-list .conversation-open{flex:1;min-width:0;width:auto;display:block;text-align:left;padding:8px;border:0;background:transparent;color:var(--ink)}
+#history-list .conversation-open[aria-current="true"]{background:var(--soft);box-shadow:inset 3px 0 var(--green)}
+.conversation-history-title{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.6}
+.conversation-open small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.conversation-actions{display:flex;gap:8px;flex-shrink:0}
+#history-list .conversation-actions button{display:inline-flex;width:auto;border:1px solid var(--line);background:var(--paper);padding:6px 9px;font-size:12px;color:var(--ink);box-shadow:2px 2px var(--line)}
+#history-list .conversation-actions .conversation-delete{color:#923e51}
+.conversation-history-error,.conversation-dialog-error{color:#923e51}
+.conversation-dialog{width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:6px 6px #a993bd}
+.conversation-dialog::backdrop{background:#29243d77}
+.conversation-dialog h2{margin:0 0 18px}.conversation-dialog p{font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.conversation-dialog label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.conversation-dialog input{width:100%;min-width:0;padding:10px 12px;border:2px solid var(--line);border-radius:0;background:#fffdf7;color:var(--ink)}
+.conversation-dialog-error[hidden]{display:none}
+.conversation-dialog-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:24px;flex-wrap:wrap}
+.conversation-dialog .conversation-danger{background:#923e51;border-color:#6d293b;color:#fff}
+.conversation-delete-title{font-weight:600}
+@media(max-width:640px){.conversation-history-row{align-items:stretch;flex-wrap:wrap}.conversation-open{flex-basis:100%!important}.conversation-actions{justify-content:flex-end;width:100%}.conversation-dialog{padding:20px}}

@@ -1,0 +1,11 @@
+#page-stage{position:relative;min-width:0}
+.progress-page-filter{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0;padding:16px 20px;background:#f3ecf7;border:2px solid #b7a2c5}
+.progress-page-filter label{font-weight:600;font-size:14px}.progress-page-filter select{max-width:100%;min-width:220px;padding:9px 12px;border:2px solid #8e769f;background:#fffcef;color:#29243d}
+.progress-page-filter p{margin:0;color:#786783;font-size:12px;flex:1}
+.progress-page-filter button{font-size:12px}
+.progress-page-section{margin:28px 0}
+.progress-page-leave{position:fixed;z-index:40;inset:0;background:#29243d66;display:grid;place-items:center;padding:24px}
+.progress-page-leave[hidden]{display:none}
+.progress-page-leave>div{width:min(460px,100%);padding:24px;background:#fffcef;border:3px solid #29243d;box-shadow:6px 6px #bca7cc}
+.progress-page-leave p{font-size:14px;line-height:1.8}.progress-page-leave-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:640px){.progress-page-filter{padding:14px}.progress-page-filter select{width:100%;min-width:0}.progress-page-filter p{flex-basis:100%}}

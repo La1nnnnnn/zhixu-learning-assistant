@@ -1,0 +1,33 @@
+.top-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-shrink:0}
+.api-settings-trigger{display:inline-grid;place-items:center;flex-shrink:0;width:32px;height:32px;padding:0;border:1px solid #b8a8c8;border-radius:0;background:#eee7f3;color:#756388;font:20px/1 "Segoe UI Symbol",sans-serif;box-shadow:2px 2px #c5b6cf}
+.api-settings-trigger:hover{background:#e4d8ee;color:var(--ink);border-color:#8c769e}
+.api-settings-trigger:active{transform:translate(1px,1px);box-shadow:1px 1px #c5b6cf}
+.api-settings-dialog{width:min(490px,calc(100vw - 32px));max-height:calc(100dvh - 36px);overflow:auto;padding:26px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:6px 6px #a993bd}
+.api-settings-dialog::backdrop{background:#29243d88}
+.api-settings-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.api-settings-heading h2{margin:0;font-size:20px}
+.api-settings-close{width:30px;height:30px;padding:0;border:1px solid var(--line);background:var(--paper);color:var(--muted);font:24px/1 sans-serif}
+.api-settings-description{font-size:13px;line-height:1.8;color:var(--muted);margin:14px 0}
+.api-settings-status{border-left:3px solid #b59bc9;background:#efe6f5;padding:8px 10px;font-size:12px;margin:0 0 20px}
+.api-settings-field{margin:18px 0}
+.api-settings-field label{display:block;margin-bottom:8px;font-weight:600;font-size:13px}
+.api-settings-field input{width:100%;min-width:0;padding:10px 12px;border:2px solid var(--line);border-radius:0;background:#fffdf7;color:var(--ink);font-size:14px}
+.api-settings-field input:focus-visible{outline:2px solid #a887c2;outline-offset:2px}
+.api-settings-field input:disabled{background:#eae4ed;color:#81728a;cursor:not-allowed}
+.api-settings-field small{display:block;font-size:11px;line-height:1.8;color:var(--muted);margin-top:7px}
+.api-settings-advanced{border-top:1px dashed #c2accf;margin-top:22px;padding-top:14px}
+.api-settings-advanced summary{font-size:12px;color:#705587}
+.api-settings-privacy,.api-settings-environment{font-size:11px;line-height:1.9;color:var(--muted);margin:18px 0 0}
+.api-settings-environment{background:#f5e9ca;color:#795b24;padding:8px 10px;border:1px solid #d4bd8a}
+.api-settings-endpoint{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid #b49a69;background:#faefd1;font-size:12px;color:#79521b;line-height:1.8;margin-top:16px;overflow-wrap:anywhere}
+.api-settings-endpoint input{flex-shrink:0;width:16px;height:16px;margin:3px 0 0;accent-color:#765297}
+.api-settings-error{font-size:12px;line-height:1.8;color:#923e51;padding:10px 0 0;margin:8px 0 0}
+.api-settings-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:24px}
+.api-settings-actions button,.api-settings-retry{font-size:13px}
+.api-settings-dialog [hidden]{display:none}
+.rerank-settings{border-top:1px dashed #c2accf;margin-top:20px;padding-top:16px}
+.rerank-settings label{display:flex;align-items:center;gap:9px;font-size:13px}
+.rerank-settings input{width:16px;height:16px;accent-color:#765297}
+.rerank-settings small,.rerank-settings p{display:block;font-size:11px;line-height:1.8;color:var(--muted);margin:8px 0}
+.rerank-settings button{font-size:12px;padding:7px 10px;margin-top:3px}
+@media(max-width:640px){.top-tools{gap:7px}.api-settings-trigger{width:30px;height:30px;font-size:18px}.api-settings-dialog{padding:20px}.api-settings-actions{gap:10px}.api-settings-actions button{padding:8px 12px}}
