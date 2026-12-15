@@ -30,3 +30,5 @@ build-tools/
 _runtime/
 *.partial
 *.source-update
+
+materials.local.json

@@ -4,9 +4,14 @@ from storage import allrows,one
 from backend.services.assessment_service import generate_assessment,grade_assessment,retry
 from backend.services.assessment_rules import optional_short
 bp=Blueprint('assessments',__name__)
+def body():
+    value=request.get_json(silent=True)
+    if value is None:return {}
+    if not isinstance(value,dict):raise ValueError('请求须为JSON对象')
+    return value
 @bp.post('/api/assessments')
 def create():
-    p=request.get_json(silent=True) or {};doc=p.get('document_id');count=p.get('question_count',8)
+    p=body();doc=p.get('document_id');count=p.get('question_count',8)
     if not doc or not one("SELECT id FROM documents WHERE id=? AND status IN ('ready','partial')",(doc,)):return jsonify(error='请选择已解析的文档'),400
     if type(count)!=int or count not in [5,8,10,15]:return jsonify(error='题数须为5、8、10或15'),400
     request_id=p.get('request_id') or uuid.uuid4().hex
@@ -39,7 +44,7 @@ def detail(id):
 @bp.post('/api/assessments/<id>/submit')
 def submit(id):
     if not one('SELECT id FROM assessments WHERE id=?',(id,)):return jsonify(error='测评不存在'),404
-    grade_assessment(id,(request.get_json(silent=True) or {}).get('answers',[]))
+    grade_assessment(id,body().get('answers',[]))
     return jsonify(assessment_id=id),202
 @bp.post('/api/assessments/<id>/retry')
 def retry_assessment(id):

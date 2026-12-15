@@ -9,7 +9,7 @@ import hashlib,json,re,shutil,threading,uuid,zipfile
 import chromadb
 from chromadb.config import Settings
 from flask import Flask,request,jsonify,send_from_directory
-from werkzeug.exceptions import HTTPException
+from werkzeug.exceptions import HTTPException,NotFound
 from config import DATA,PORT,API_KEY,MODEL_NAME,get_llm_config
 from storage import initialize,db,allrows,one,now,document,update_doc
 from embedding import encoder
@@ -64,10 +64,14 @@ def create_app(start_worker=True):
             return jsonify(error='本地向量索引异常，原文件仍保留。请重新启动知序，程序会自动重建索引'),503
         app.logger.error('Local request failed: %s',type(e).__name__)
         return jsonify(error='本地处理失败，请检查配置或重试'),500
-    def body():return request.get_json(silent=True) or {}
+    def body():
+        value=request.get_json(silent=True)
+        if value is None:return {}
+        if not isinstance(value,dict):raise ValueError('请求须为JSON对象')
+        return value
     def require_doc(id):
         row=one('SELECT * FROM documents WHERE id=?',(id,))
-        if not row:raise ValueError('资料不存在或已删除')
+        if not row:raise NotFound(description='资料不存在或已删除')
         return row
     def retrieve(q,scope='all',doc_id=None,use_rerank=None,diagnostics=None):
         if scope not in ['all','document','general']:raise ValueError('资料范围无效')
@@ -115,6 +119,9 @@ def create_app(start_worker=True):
             previous=one('SELECT * FROM documents WHERE sha=?',(digest,))
             if previous:path.unlink();return jsonify(duplicate=True,document=document(previous)),200
             with db() as c:c.execute('INSERT INTO documents(id,name,path,sha,size,status,stage,created_at) VALUES(?,?,?,?,?,?,?,?)',(id,name,str(path),digest,path.stat().st_size,'queued','等待处理',now()))
+        except zipfile.BadZipFile:
+            path.unlink(missing_ok=True)
+            raise ValueError('文档格式无效或已损坏，请确认文件后重新上传') from None
         except Exception:
             path.unlink(missing_ok=True);raise
         return jsonify(document=document(one('SELECT * FROM documents WHERE id=?',(id,)))),202
@@ -216,9 +223,9 @@ def create_app(start_worker=True):
         try:
             if not one('SELECT id FROM conversations WHERE id=?',(id,)):return jsonify(error='对话不存在'),404
             existing=one("SELECT * FROM messages WHERE conversation_id=? AND request_id=? AND role='assistant'",(id,reqid))
-            if existing:return jsonify(reply=existing['content'],sources=json.loads(existing['sources']))
             user=one("SELECT * FROM messages WHERE conversation_id=? AND request_id=? AND role='user'",(id,reqid))
             if user and (user['content']!=q or user['scope']!=scope or user['document_id']!=docid):return jsonify(error='请求编号已用于其他内容'),409
+            if existing:return jsonify(reply=existing['content'],sources=json.loads(existing['sources']))
             prior=allrows("SELECT role,content,scope,document_id,sources FROM messages WHERE conversation_id=? AND status='done' ORDER BY id DESC LIMIT 20",(id,))[::-1]
             # Only recent turns in the same document scope are supplied to the model.
             prior=[x for x in prior if x['scope']==scope and x['document_id']==docid]

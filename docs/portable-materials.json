@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "destination": "licenses/bge-license.txt",
+      "sha256": "587a673933425dbc36ec61268d3b954051b2d3ef3c9b322ede357976055ffdd5",
+      "bytes": 1065,
+      "component": "BGE embedding/model provenance",
+      "version": "bge-small-zh-v1.5",
+      "upstream_url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/raw/main/LICENSE",
+      "kind": "notice",
+      "requirement": "Preserve existing model license/source notice; model hashes remain in manifests."
+    },
+    {
+      "destination": "licenses/model-source.md",
+      "sha256": "cb22054df1a98f7ee9d5b281d023e67c27cc316e1733baf03fc994d95c3048ab",
+      "bytes": 1057,
+      "component": "BGE embedding/model provenance",
+      "version": "bge-small-zh-v1.5",
+      "upstream_url": "https://huggingface.co/Xenova/bge-small-zh-v1.5/blob/75c43b069aac4d136ba6bc1122f995fedcfd2781/README.md",
+      "kind": "provenance",
+      "requirement": "Preserve existing model license/source notice; model hashes remain in manifests."
+    },
+    {
+      "destination": "licenses/python-embedded-3.12.10-LICENSE.txt",
+      "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419",
+      "bytes": 36874,
+      "component": "CPython external application interpreter",
+      "version": "3.12.10",
+      "upstream_url": "https://www.python.org/downloads/release/python-31210/",
+      "kind": "notice",
+      "requirement": "PSF and bundled-component license text; _runtime/LICENSE.txt also remains."
+    },
+    {
+      "destination": "对应源码/pymupdf-2.2.tar.gz",
+      "sha256": "593ad37f814496e359dea5c4d7532856842988bf35320cb3e25d03e9438ae236",
+      "bytes": 88978161,
+      "component": "PyMuPDF",
+      "version": "2.2",
+      "upstream_url": "https://files.pythonhosted.org/packages/a9/c5/25a5e7d63224bece0196207ab3e8f300abcd079051a79447be370d387e02/pymupdf-2.2.tar.gz",
+      "kind": "source",
+      "requirement": "Corresponding source material for the chosen AGPL route; does not contain MuPDF."
+    },
+    {
+      "destination": "对应源码/mupdf-1.28.6-source.tar.gz",
+      "sha256": "dc85000640a45d90ca9b77b061f6ca67cce0c4d4fbecf8819647baf573eef101",
+      "bytes": 68924915,
+      "component": "MuPDF",
+      "version": "1.28.6",
+      "upstream_url": "https://mupdf.com/downloads/archive/mupdf-1.28.6-source.tar.gz",
+      "kind": "source",
+      "requirement": "Exact MuPDF source used by the verified PyMuPDF wheel, including thirdparty tree."
+    },
+    {
+      "destination": "对应源码/pyinstaller-6.22.3.tar.gz",
+      "sha256": "05eb2f5615503e72939a7224d68b4aff572c6b0438ee4a17d0a4b481f399362d",
+      "bytes": 4437180,
+      "component": "PyInstaller build tool",
+      "version": "6.22.3",
+      "upstream_url": "https://files.pythonhosted.org/packages/63/41/f90302845945abd4ed647933ff5ee7c6ac93983187be67f897b6cb613331/pyinstaller-6.22.3.tar.gz",
+      "kind": "source",
+      "requirement": "Optional build-source reference; bootloader exception does not itself require shipping this full source."
+    },
+    {
+      "destination": "对应源码/tokenizers-0.23.3.tar.gz",
+      "sha256": "cded33237c77caeef62944d32aa9a7ef42bdce2b3497e18d137e072a8c4be438",
+      "bytes": 385286,
+      "component": "tokenizers",
+      "version": "0.23.3",
+      "upstream_url": "https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz",
+      "kind": "source",
+      "requirement": "Optional exact source reference for the missing license text; Apache notice supplied separately."
+    },
+    {
+      "destination": "licenses/tcl-8.6.15-license.terms",
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "bytes": 2255,
+      "component": "Tcl frozen dependency",
+      "version": "8.6.15",
+      "upstream_url": "https://raw.githubusercontent.com/tcltk/tcl/core-8-6-15/license.terms",
+      "kind": "notice",
+      "requirement": "Preserve full upstream license and attribution; metadata alone is not the text."
+    },
+    {
+      "destination": "licenses/python-frozen-3.12.16-LICENSE.txt",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "bytes": 13936,
+      "component": "CPython inside frozen launcher",
+      "version": "3.12.16",
+      "upstream_url": "https://raw.githubusercontent.com/python/cpython/v3.12.16/LICENSE",
+      "kind": "notice",
+      "requirement": "Preserve full upstream license and attribution; metadata alone is not the text."
+    },
+    {
+      "destination": "licenses/flatbuffers-25.12.19-LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "component": "flatbuffers",
+      "version": "25.12.19",
+      "upstream_url": "https://raw.githubusercontent.com/google/flatbuffers/v25.12.19/LICENSE",
+      "kind": "notice",
+      "requirement": "Preserve full upstream license and attribution; metadata alone is not the text."
+    },
+    {
+      "destination": "licenses/tk-8.6.15-license.terms",
+      "sha256": "0d1e4405f6273f091732764ed89b57066be63ce64869be6c71ea337dc4f2f9b5",
+      "bytes": 2307,
+      "component": "Tk frozen dependency",
+      "version": "8.6.15",
+      "upstream_url": "https://raw.githubusercontent.com/tcltk/tk/core-8-6-15/license.terms",
+      "kind": "notice",
+      "requirement": "Exact license bytes already embedded in EXE, made separately readable; embedded copy is retained."
+    },
+    {
+      "destination": "licenses/tokenizers-0.23.3-LICENSE.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357,
+      "component": "tokenizers",
+      "version": "0.23.3",
+      "upstream_url": "https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz",
+      "kind": "notice",
+      "requirement": "Full Apache license extracted from the exact-version upstream sdist."
+    },
+    {
+      "destination": "licenses/PyInstaller-6.22.3-COPYING.txt",
+      "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64",
+      "bytes": 32604,
+      "component": "PyInstaller",
+      "version": "6.22.3",
+      "upstream_url": "https://files.pythonhosted.org/packages/63/41/f90302845945abd4ed647933ff5ee7c6ac93983187be67f897b6cb613331/pyinstaller-6.22.3.tar.gz",
+      "kind": "notice",
+      "requirement": "Additional clarity, not a new bootloader-exception obligation."
+    },
+    {
+      "destination": "licenses/bge-small-zh-v1.5-export-README.md",
+      "component": "bge-small-zh-v1.5",
+      "version": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+      "upstream_url": "https://huggingface.co/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/README.md",
+      "sha256": "cb22054df1a98f7ee9d5b281d023e67c27cc316e1733baf03fc994d95c3048ab",
+      "kind": "provenance",
+      "bytes": 1057
+    },
+    {
+      "destination": "licenses/bge-small-zh-v1.5-base-README.md",
+      "component": "bge-small-zh-v1.5",
+      "version": "7999e1d3359715c523056ef9478215996d62a620",
+      "upstream_url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/7999e1d3359715c523056ef9478215996d62a620/README.md",
+      "sha256": "c48a4eeea77f6b1d38b48ec1c5b8d4f86d5550cc43fa345a0db1b2ca1d082369",
+      "kind": "provenance",
+      "bytes": 27670
+    },
+    {
+      "destination": "licenses/bge-reranker-base-export-README.md",
+      "component": "bge-reranker-base",
+      "version": "280bcc27a84e0b898c251e06fddb25171bd9b101",
+      "upstream_url": "https://huggingface.co/Xenova/bge-reranker-base/resolve/280bcc27a84e0b898c251e06fddb25171bd9b101/README.md",
+      "sha256": "2ccb3f72b5eb6205316c0b9dde944d6f944ec4a87b85706ce07ef9d9d02b4690",
+      "kind": "provenance",
+      "bytes": 1135
+    },
+    {
+      "destination": "licenses/bge-reranker-base-base-README.md",
+      "component": "bge-reranker-base",
+      "version": "2cfc18c9415c912f9d8155881c133215df768a70",
+      "upstream_url": "https://huggingface.co/BAAI/bge-reranker-base/resolve/2cfc18c9415c912f9d8155881c133215df768a70/README.md",
+      "sha256": "b4223c8c1e95538f8c79168afc501f8b2da06c63221f013b79b28af78b59366d",
+      "kind": "provenance",
+      "bytes": 34111
+    },
+    {
+      "destination": "licenses/FlagEmbedding-MIT-LICENSE.txt",
+      "sha256": "587a673933425dbc36ec61268d3b954051b2d3ef3c9b322ede357976055ffdd5",
+      "bytes": 1065,
+      "component": "FlagEmbedding/BGE upstream license reference",
+      "version": "897baa67c0ffddbfccf4e6776ff55310d67809d4",
+      "upstream_url": "https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/897baa67c0ffddbfccf4e6776ff55310d67809d4/LICENSE",
+      "kind": "notice",
+      "requirement": "Base model cards declare MIT; upstream FlagEmbedding full text retained with pinned provenance."
+    },
+    {
+      "destination": "licenses/BGE-model-licenses-and-sources.md",
+      "sha256": "6e990f38dc9c5280b3ddb0b2b33e89d1c39519e628fbab41050c5dd636507c12",
+      "bytes": 1517,
+      "component": "Both BGE models",
+      "version": "fixed export revisions in manifests",
+      "upstream_url": "https://huggingface.co/BAAI/bge-reranker-base",
+      "kind": "provenance"
+    },
+    {
+      "destination": "对应源码/README.md",
+      "sha256": "1d312fcb8ee2814400e600afff83c1d61b1a2bc811f754d006b6fc05bf0d5d37",
+      "component": "Candidate corresponding-source scope",
+      "upstream_url": "https://github.com/La1nnnnnn/zhixu-learning-assistant",
+      "kind": "scope"
+    }
+  ]
+}

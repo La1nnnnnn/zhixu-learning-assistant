@@ -23,3 +23,8 @@ PDF解析使用PyMuPDF；安装包元数据和[上游许可说明](https://pymup
 [锁定依赖声明清单](docs/third-party-dependencies.json)记录101项依赖的已安装版本、声明和许可文件哈希。这是来源清单，不是对所有未来分发组合的法律认证。本源码包没有捆绑这些依赖的安装包。
 
 PyMuPDF 2.2整合了4LLM/Layout代码；[pymupdf4llm 2.2](https://pypi.org/project/pymupdf4llm/2.2/)与[pymupdf-layout 2.2](https://pypi.org/project/pymupdf-layout/2.2/)是其上游说明的空兼容包，不将缺少许可字段误判成单独收费插件。
+
+
+## 便携候选的来源与组装
+
+见[可核对的输入清单](docs/portable-materials.json)和[组装步骤](docs/portable-build.md)。源码仓库不内嵌第三方大型源代码归档；实际便携候选另有对应源码目录及许可文件。材料已取得不等于所有附加二进制来源问题均已关闭。
