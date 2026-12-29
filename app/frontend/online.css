@@ -1,0 +1,17 @@
+dialog.online-confirm{border-radius:4px;box-shadow:5px 6px 0 #514779;overflow-wrap:anywhere}
+dialog.online-confirm .primary{background:#675298;border-color:#3b315c}
+dialog.online-confirm .exam-controls{justify-content:flex-end}
+.online-host,.online-mode{font-size:13px;color:#584484;font-weight:600}
+.online-price{font-weight:700;color:#7c451b}
+.online-cost{margin:10px 0;line-height:1.55;font-size:13px;color:#554371}
+.online-cost summary{cursor:pointer;width:fit-content}
+.online-cost p{margin:5px 0;font-size:13px}
+.online-mode{display:block;margin-bottom:6px}
+.online-confirm .question-reminder{min-width:0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px 12px 10px;margin:14px 0 18px;border:1px solid #c8b9d6;background:#f6f1fa}
+.question-reminder legend{padding:0 5px;font-size:13px;font-weight:bold;color:#574270}
+.question-reminder label{display:inline-flex;align-items:center;gap:5px;min-height:28px;font-size:14px;cursor:pointer;white-space:nowrap}
+.question-reminder input[type=radio]{width:16px;height:16px;min-width:0;margin:0;accent-color:#694786;cursor:pointer}
+.question-reminder small{flex:1 0 100%;font-size:12px;color:#5c5068;line-height:1.6}
+#question-form+.privacy{overflow-wrap:anywhere}
+.privacy .restore-question-reminder{font:inherit;font-weight:600;border:none;padding:2px 4px;background:transparent;color:#654483;text-decoration:underline;cursor:pointer;box-shadow:none}
+@media(max-width:480px){.online-confirm .question-reminder{gap:3px 12px}.question-reminder label{font-size:13px}}
