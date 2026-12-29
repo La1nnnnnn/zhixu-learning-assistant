@@ -1,14 +1,9 @@
-name: Local contracts
-
-on:
-  push:
-  pull_request:
-
+name: Windows source checks
+on: [push, pull_request]
 permissions:
   contents: read
-
 jobs:
-  unittest:
+  source:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,10 +11,18 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: requirements-lock.txt
-      - run: python -m pip install --target runtime -r requirements-lock.txt
+          cache-dependency-path: |
+            app/requirements-lock.txt
+            desktop/requirements.txt
+      - run: python -m pip install --target app/runtime -r app/requirements-lock.txt
+      - run: python -m pip install --target desktop/deps -r desktop/requirements.txt
       - run: python -m unittest discover -s tests -v
+        working-directory: app
         env:
           HF_HUB_OFFLINE: '1'
           TRANSFORMERS_OFFLINE: '1'
           ANONYMIZED_TELEMETRY: 'False'
+      - run: python -I -B tools/export_source.py
+      - run: python -I -B desktop/check_profiles.py
+      - run: .\desktop\build.ps1
+        shell: powershell

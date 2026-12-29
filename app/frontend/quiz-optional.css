@@ -1,0 +1,15 @@
+.quiz-question.quiz-optional{border-color:#a18ab4;background:#fbf6ed}
+.quiz-optional-note{padding:10px 12px;background:#eee5f4;border-left:3px solid #9476a9;color:#6f587e;font-size:13px;line-height:1.8}
+.quiz-verdict.skipped{color:#756b80}.quiz-grade-skipped{border-left:6px solid #b3a8bf}
+.quiz-reviewed-answer.skipped{background:#f0edf3!important;border-color:#aaa0b5!important;color:#756b80}
+
+.exam-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 6px}
+.exam-panel,.exam-compare{padding:18px 20px;border:2px solid #514779;background:#fffdf4;box-shadow:3px 3px #514779;margin:20px 4px 22px 0;overflow-wrap:anywhere;line-height:1.7}
+.exam-panel h3{margin:0;font-size:20px}
+.exam-panel small,.exam-state{color:#574681;font-size:14px}
+.exam-error{color:#95374e;font-weight:bold}
+.exam-compare summary{cursor:pointer;font-weight:bold}
+.exam-compare button{margin:6px}
+dialog.exam-confirm .primary{background:#675298;border-color:#3b315c}
+#quiz-answer-form .exam-controls button{margin:0}
+@media(max-width:520px){.exam-controls button{flex:1 0 auto}.exam-panel,.exam-compare{padding:14px}}

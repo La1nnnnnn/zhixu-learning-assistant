@@ -1,0 +1,20 @@
+dialog.remove-material {
+  box-sizing:border-box;width:min(492px,calc(100vw - 28px));max-height:90dvh;
+  margin:auto;padding:24px;color:#373457;background:#fffdf7;
+  border:3px solid #514779;border-radius:12px;box-shadow:5px 6px 0 #514779;
+  font-family:inherit;line-height:1.65;
+}
+.remove-material::backdrop{background:rgb(35 30 64 / 50%)}
+.remove-material h2{font-size:21px;margin:0}
+.remove-material p{margin:10px 0;font-size:14px}
+.remove-material .remove-name{font-weight:700;color:#61549c;overflow-wrap:anywhere}
+.remove-material .remove-info{border-block:1px solid #ddd5ed;padding:4px 0}
+.remove-material .remove-status{color:#8c3540;font-weight:bold}
+.remove-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-top:18px}
+.remove-actions button:first-child{margin-right:auto}
+.remove-actions .primary{background:#9d3e51;color:white;border-color:#713444}
+.remove-actions [hidden]{display:none}
+@media(max-width:520px){dialog.remove-material{padding:18px}.remove-actions button:first-child{width:100%}}
+
+.quiz-clean-choice:not([hidden]){display:flex;align-items:flex-start;gap:10px;margin:14px 0;font-size:14px;cursor:pointer;line-height:1.5}
+.quiz-clean-choice input[type=checkbox]{flex:none;width:17px;height:17px;margin:2px 0;accent-color:#76364e}

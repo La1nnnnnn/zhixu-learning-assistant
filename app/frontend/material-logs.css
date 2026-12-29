@@ -1,0 +1,32 @@
+.trace-switch,.trace-controls,.trace-dates{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.trace-switch{margin:24px 0 20px;border-bottom:2px solid #746186;gap:6px}
+.trace-switch button{font:inherit;font-weight:700;color:#4f3f66;cursor:pointer;background:#f3edf8;border:2px solid #746186;border-bottom:0;padding:12px 22px}
+.trace-switch button[aria-pressed=true]{background:#654d83;color:white}
+.trace-switch button:focus-visible{outline:3px solid #c58931;outline-offset:3px}
+.trace-dates{margin:20px 0;align-items:flex-end}
+.trace-dates label{display:grid;gap:7px;font-weight:600}
+.trace-dates input{background:#fffdf3;border:2px solid #746186;border-radius:5px;font:inherit;padding:9px;color:#372c4b}
+#trace-status{background:#efe9f7;padding:12px;border-left:4px solid #72568f;text-align:left}
+#trace-detail{background:#fffdf8;border:2px solid #766086;padding:24px;scroll-margin-top:100px;margin:24px 0}
+#trace-detail table{width:100%;border-collapse:collapse;text-align:left}
+#trace-detail td,#trace-detail th{padding:12px;border:1px solid #cdbbd6}
+#trace-detail th{background:#eee6f4}
+#trace-detail tr:nth-child(even){background:#faf6ee}
+#trace-detail td:nth-child(2){overflow-wrap:anywhere;min-width:8em}
+#trace-detail .trace-controls{justify-content:space-between}
+.trace-confirm{color:#382d51;background:#fffdf4;width:min(92vw,460px);border:3px solid #645477;padding:23px;box-shadow:5px 5px #645477;overflow-wrap:anywhere}
+.trace-confirm::backdrop{background:#21193273}
+.trace-confirm .trace-controls{justify-content:flex-end}
+.trace-confirm h2{margin-top:0}
+#trace-pane[hidden],#weekly-pane[hidden],#trace-detail[hidden]{display:none}
+@media(max-width:620px){
+.trace-switch button{flex:1;padding:10px 4px;font-size:14px}
+#trace-detail{padding:12px}
+#trace-detail td,#trace-detail th{padding:8px;font-size:14px}
+#trace-detail td:nth-child(2){min-width:5em}
+#trace-detail td:nth-child(4),#trace-detail th:nth-child(4){white-space:nowrap}
+#trace-detail td:last-child{min-width:7em}
+.trace-dates label,.trace-dates button{width:100%}
+.trace-dates input{min-width:0;box-sizing:border-box;width:100%}
+#trace-history .report-history-row{flex-wrap:wrap}
+}

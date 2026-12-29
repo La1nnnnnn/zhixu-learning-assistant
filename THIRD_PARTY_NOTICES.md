@@ -1,30 +1,26 @@
-# 第三方说明
+# Windows 桌面源码版第三方组件
 
-## PyMuPDF：选择AGPL开源路线
+原应用的 PyMuPDF、ECharts、后端依赖与许可材料见 [应用第三方说明](app/THIRD_PARTY_NOTICES.md)、[依赖清单](app/docs/third-party-dependencies.json) 和 [许可证目录](app/licenses/)。原创代码沿用 [AGPL-3.0-only](LICENSE)。
 
-PyMuPDF/MuPDF及整合的4LLM/Layout代码版权归Artifex和相关贡献者，以所用版本保留的上游声明为准。本项目未修改这些上游库，不声称拥有其版权。
+## 桌面依赖
 
-PDF解析使用PyMuPDF；安装包元数据和[上游许可说明](https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright)列明AGPL与商业双许可。本项目按AGPL开源方向发布源码，保留PDF解析器；不以原MIT草案覆盖PyMuPDF条款。项目顶层AGPL全文见[LICENSE](LICENSE)，上游声明副本见[PyMuPDF-COPYING.txt](licenses/PyMuPDF-COPYING.txt)。本仓库仅发布Beta源码，免安装二进制的完整对应源码及分发安排仍须另验收；详见[Artifex许可说明](https://artifex.com/licensing)和[源码提供说明](SOURCE_AVAILABILITY.md)。
+下表根据当前 [版本锁](desktop/requirements.txt) 和安装包的许可声明整理。包内的 LICENSE、NOTICE 及嵌入组件的单独条款继续适用。
 
-## Apache ECharts 6.0.0
+| PyPI 包 | 版本 | 包许可声明 |
+| --- | --- | --- |
+| pywebview | 6.2.1 | BSD-3-Clause |
+| pythonnet | 3.2.1 | MIT |
+| clr_loader | 0.3.1 | MIT |
+| cffi | 2.1.1 | MIT-0 |
+| pycparser | 3.12 | BSD-3-Clause |
+| proxy_tools | 0.1.0 | MIT |
+| bottle | 0.13.5 | MIT |
+| typing_extensions | 4.16.0 | PSF-2.0 |
 
-前端本地包含`frontend/echarts.min.js`，保留原始许可头。其许可和版权不由本项目许可证替代。
+安装脚本从 Python 官网获取 [CPython 3.12.10 Windows 嵌入版](https://www.python.org/downloads/release/python-31210/)，保留其 LICENSE.txt。桌面窗口需要 [WebView2 Runtime](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution)。本源码包不打包 Python、WebView2、.NET 或已安装的 PyPI 组件。
 
-- 上游：[Apache ECharts 6.0.0](https://github.com/apache/echarts/tree/6.0.0)
-- [上游许可副本](licenses/echarts-LICENSE.txt)
-- [上游NOTICE副本](licenses/echarts-NOTICE.txt)
-- [上游所列d3子组件许可](licenses/LICENSE-d3.txt)
+## 本地模型
 
-本项目源码不分发Python依赖安装包或Embedding/Reranker模型权重；使用安装脚本下载这些组件时，应遵守相应上游条款。
+安装时下载 [Xenova/bge-small-zh-v1.5](https://huggingface.co/Xenova/bge-small-zh-v1.5) 和 [Xenova/bge-reranker-base](https://huggingface.co/Xenova/bge-reranker-base) 的固定版本文件。来源、提交号和校验值见 [向量模型脚本](app/prepare_model.py) 与 [重排脚本](app/prepare_reranker.py)。源码包不含模型权重。
 
-
-## Python依赖信息
-
-[锁定依赖声明清单](docs/third-party-dependencies.json)记录101项依赖的已安装版本、声明和许可文件哈希。这是来源清单，不是对所有未来分发组合的法律认证。本源码包没有捆绑这些依赖的安装包。
-
-PyMuPDF 2.2整合了4LLM/Layout代码；[pymupdf4llm 2.2](https://pypi.org/project/pymupdf4llm/2.2/)与[pymupdf-layout 2.2](https://pypi.org/project/pymupdf-layout/2.2/)是其上游说明的空兼容包，不将缺少许可字段误判成单独收费插件。
-
-
-## 便携候选的来源与组装
-
-见[可核对的输入清单](docs/portable-materials.json)和[组装步骤](docs/portable-build.md)。源码仓库不内嵌第三方大型源代码归档；实际便携候选另有对应源码目录及许可文件。材料已取得不等于所有附加二进制来源问题均已关闭。
+本说明覆盖源码 Beta。制作免安装包前需按实际携带的组件重新核对分发条款、声明、模型许可和对应源码。

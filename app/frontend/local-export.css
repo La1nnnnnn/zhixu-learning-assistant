@@ -1,0 +1,21 @@
+.local-export.trace-confirm{width:min(94vw,620px);max-height:90vh;overflow:auto;box-sizing:border-box;text-align:left}
+.local-export p{margin:6px 0;line-height:1.6}
+.local-export pre{max-height:23vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f1e6;padding:12px;border:1px solid #c5b9c8;font-size:14px;color:#382e47}
+.local-export .export-target:not(:empty){display:grid;gap:8px;border-block:1px solid #c5b9c8;padding:14px 0;margin-top:14px}
+.local-export .export-target .trace-controls{justify-content:flex-start}
+.local-export label{display:flex;align-items:center;gap:8px}
+.local-export input{flex:1;min-width:0;padding:8px;background:#fffdf3;color:inherit;font:inherit;border:2px solid #75608d}
+.local-export .export-status{margin:14px 0;color:#514062;font-weight:600}
+.local-export button:disabled{opacity:.55;cursor:default}
+@media(max-width:520px){.local-export.trace-confirm{padding:15px}.local-export .trace-controls{gap:9px}.local-export h2{font-size:20px}}
+
+.local-export.trace-confirm[open]{display:flex;flex-direction:column;gap:4px}
+.local-export .export-body{overflow:auto;min-height:0;padding-right:4px}
+.local-export .export-status,.local-export>.trace-controls{flex-shrink:0}
+.local-export>.trace-controls{padding:4px}
+@media(max-width:520px){
+  .local-export pre{max-height:14vh}
+  .local-export .export-status{margin:5px 0;font-size:14px}
+  .local-export .export-target:not(:empty){padding:8px 0;gap:5px}
+  .local-export.trace-confirm{max-height:94dvh}
+}
