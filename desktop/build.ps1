@@ -1,4 +1,5 @@
 ﻿# Run with Windows PowerShell or pwsh. Convert the existing SVG paths into a multi-size ICO.
+param([switch]$Portable)
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath (Split-Path $PSScriptRoot)
 Add-Type -AssemblyName PresentationCore,WindowsBase
@@ -38,5 +39,7 @@ try {
     }
     foreach($icon in $icons){$writer.Write([byte[]]$icon)}
 } finally {$writer.Dispose()}
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /codepage:65001 /win32icon:desktop\zhixu.ico /out:知序.exe desktop\Launcher.cs
+$options=@('/out:知序.exe')
+if ($Portable) {$options=@('/define:PORTABLE','/out:desktop\portable.exe')}
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /codepage:65001 /win32icon:desktop\zhixu.ico @options desktop\Launcher.cs
 if($LASTEXITCODE){throw 'Launcher build failed'}

@@ -81,6 +81,11 @@ DESKTOP_FILES = frozenset({
     "desktop/check_reminders.py", "desktop/check_citations.py", "desktop/check_files.py",
     "desktop/check.py", "desktop/体验资料-学习方法.md",
     "tools/offline.py", "tools/verify.py", "tools/export_source.py",
+    "tools/build_portable.py", "desktop/portable.py", "PORTABLE.md",
+    "tools/distribution.py", "notices/packages.json", "notices/sources.json",
+    "notices/SDK-LICENSE.txt", "notices/SDK-NOTICE.txt", "notices/proxy-license.txt",
+    "notices/PyMuPDF-COPYING.txt", "notices/MuPDF-COPYING.txt",
+    "notices/layout-LICENSE.txt", "notices/4llm-LICENSE.txt", "notices/BUILD.md",
 })
 
 

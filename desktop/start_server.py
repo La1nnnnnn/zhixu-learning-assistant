@@ -7,17 +7,23 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+import portable
 os.chdir(ROOT)
 if (Path(sys.executable).resolve() != ROOT/'_runtime/python.exe' or
         len(sys.argv) != 4 or sys.argv[-1] != '--desktop'):
     raise SystemExit('Use the bundled desktop launcher.')
 name, port = sys.argv[1], int(sys.argv[2])
 test = bool(re.fullmatch(r'desktop_api_test_[0-9_]{8,32}', name))
-if (name, port) != ('desktop_preview', 18756) and not (test and port == 18762):
+packaged = portable.ENABLED and (name, port) == ('portable', portable.PORT)
+if not (packaged or (not portable.ENABLED and (name, port) == ('desktop_preview', 18756)) or (test and port == 18762)):
     raise SystemExit('Unexpected desktop library or port.')
-data = ROOT/'lab'/name
-private = data/'private' if test else HERE/'private'
-for folder in (ROOT/'app', ROOT/'models', ROOT/'temp', data, data/'vectors',
+base = portable.BASE if packaged else ROOT
+os.chdir(base)
+data = portable.LIBRARY if packaged else ROOT/'lab'/name
+private = portable.PRIVATE if packaged else (data/'private' if test else HERE/'private')
+temp = portable.TEMP if packaged else ROOT/'temp'
+for folder in (ROOT/'app', ROOT/'models', temp, data, data/'vectors',
                data/'jobs', data/'uploads', private):
     if folder.resolve() != folder:
         raise SystemExit('Linked desktop directory refused.')
@@ -30,7 +36,7 @@ os.environ.update(
     LEARNING_DATA_DIR=str(data), FLASK_PORT=str(port), RERANK_ENABLED='1',
     EMBEDDING_MODEL='bge-small-zh-v1.5', EMBEDDING_MODEL_PATH=str(ROOT/'models/bge-small-zh-v1.5'),
     RERANKER_MODEL_PATH=str(ROOT/'models/bge-reranker-base'), HF_HUB_OFFLINE='1',
-    ANONYMIZED_TELEMETRY='False', TRANSFORMERS_OFFLINE='1', TMP=str(ROOT/'temp'), TEMP=str(ROOT/'temp'))
+    ANONYMIZED_TELEMETRY='False', TRANSFORMERS_OFFLINE='1', TMP=str(temp), TEMP=str(temp))
 if test:
     def local_only(event, args):
         if event == 'socket.connect' and isinstance(args[1], tuple) and args[1][0] not in ('127.0.0.1', '::1'):
@@ -38,20 +44,30 @@ if test:
     sys.addaudithook(local_only)
     os.environ['NO_PROXY'] = '127.0.0.1,localhost,::1'
 
-sys.path.insert(0, str(HERE))
 import config
 import vector_store
 from win_settings import DesktopSettings
 
 if config.DATA != data or config.MODEL != ROOT/'models/bge-small-zh-v1.5':
     raise SystemExit('Desktop paths do not match.')
-config.use_llm_settings(DesktopSettings(private/'api.bin', environment={}))
+settings = DesktopSettings(private/'api.bin', environment={})
+if packaged:
+    # A copied DPAPI blob may belong to another Windows account. Preserve it
+    # without ever exposing its contents or blocking local-only learning.
+    try:
+        settings.snapshot()
+    except OSError:
+        from uuid import uuid4
+        if settings.path.resolve() != settings.path:
+            raise
+        settings.path.rename(private/('unreadable-' + uuid4().hex + '.bin'))
+config.use_llm_settings(settings)
 
 
 def local_vectors(path):
-    if path.resolve() != data/'vectors' or Path.cwd() != ROOT:
+    if path.resolve() != data/'vectors' or Path.cwd() != base:
         raise RuntimeError('Invalid vector path')
-    return str(path.relative_to(ROOT))
+    return str(path.relative_to(base))
 
 
 vector_store.chroma_path = local_vectors
@@ -60,7 +76,7 @@ from server import create_app
 from service import serve_window
 
 logging.getLogger('werkzeug').setLevel(logging.ERROR)
-web = create_app()
+web = create_app(portable_root=base if packaged else None)
 
 
 @web.before_request

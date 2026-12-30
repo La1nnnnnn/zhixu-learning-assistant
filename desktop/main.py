@@ -15,9 +15,11 @@ import traceback
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE/'deps'))
+sys.path.insert(0, str(HERE))
+import portable
 os.chdir(ROOT)
 HOST = '127.0.0.1'
-TITLE = '知序 · 桌面体验版'
+TITLE = '知序 · 免安装版' if portable.ENABLED else '知序 · 桌面体验版'
 user = c.windll.user32
 kernel = c.WinDLL('kernel32', use_last_error=True)
 kernel.CreateMutexW.restype = c.c_void_p
@@ -25,11 +27,12 @@ user.FindWindowW.restype = c.c_void_p
 
 
 def notice(text, flags=0x30):
-    return user.MessageBoxW(None, text, '知序 · 桌面体验版', flags | 0x10000)
+    return user.MessageBoxW(None, text, TITLE, flags | 0x10000)
 
 
 def single(title, name):
-    key = hashlib.sha256(str(ROOT/'lab'/name).casefold().encode()).hexdigest()[:24]
+    folder = portable.LIBRARY if name == 'portable' else ROOT/'lab'/name
+    key = hashlib.sha256(str(folder).casefold().encode()).hexdigest()[:24]
     handle = kernel.CreateMutexW(None, False, 'Local\\Zhixu.' + key)
     if not handle:
         raise c.WinError(c.get_last_error())
@@ -73,14 +76,18 @@ def run(name='desktop_preview', port=18756, test=None, *, settings_test=False):
                          (test is not None and not name.startswith('desktop_api_test_'))):
         raise ValueError('Invalid desktop profile')
     title = TITLE if test is None else '知序 · 隔离窗口测试'
+    packaged = portable.ENABLED and test is None
+    if packaged:
+        name, port = 'portable', portable.PORT
+        portable.check_webview()
     lock = single(title, name)
     if not lock:
         return
     proc = None
     try:
-        data = ROOT/'lab'/name
-        profile = data/'webview'
-        if profile.resolve() != profile or data.parent != ROOT/'lab':
+        data = portable.LIBRARY if packaged else ROOT/'lab'/name
+        profile = portable.PROFILE if packaged else data/'webview'
+        if profile.resolve() != profile or (not packaged and data.parent != ROOT/'lab'):
             raise RuntimeError('体验数据目录无效。')
         data.mkdir(exist_ok=True)
         with socket.socket() as probe:
@@ -90,7 +97,8 @@ def run(name='desktop_preview', port=18756, test=None, *, settings_test=False):
             except OSError as error:
                 raise RuntimeError(f'本机端口 {port} 被占用或不可用。请稍后再试，其他服务未被停止。') from error
         env = dict(os.environ, PYTHONIOENCODING='utf-8')
-        with (data/'service.log').open('ab') as log:
+        service_log = (portable.USER if packaged else data)/'service.log'
+        with service_log.open('ab') as log:
             entry = HERE/'start_server.py' if configurable else ROOT/'tools/offline.py'
             proc = subprocess.Popen([ROOT/'_runtime/python.exe', '-B', entry,
                                      name, str(port), '--desktop'], cwd=ROOT, env=env,
@@ -108,9 +116,9 @@ def run(name='desktop_preview', port=18756, test=None, *, settings_test=False):
         deadline = time.monotonic() + 65
         while not ready.wait(.1):
             if proc.poll() is not None or time.monotonic() > deadline:
-                raise RuntimeError(f'本机服务启动失败，请检查 lab\\{name}\\service.log。')
+                raise RuntimeError(f'本机服务启动失败，请检查 {service_log.relative_to(portable.BASE if packaged else ROOT)}。')
         health(port, data, configurable=configurable)
-        c.windll.shell32.SetCurrentProcessExplicitAppUserModelID('Zhixu.Local.DesktopPreview')
+        c.windll.shell32.SetCurrentProcessExplicitAppUserModelID('Zhixu.Local.Portable' if packaged else 'Zhixu.Local.DesktopPreview')
         webview.settings.update(ALLOW_DOWNLOADS=True, ALLOW_FILE_URLS=False)
         url = f'http://{HOST}:{port}/'
         window = webview.create_window(title, url, width=1280, height=850, min_size=(760, 540),
@@ -178,10 +186,16 @@ def run(name='desktop_preview', port=18756, test=None, *, settings_test=False):
 
 
 if __name__ == '__main__':
-    with (HERE/'window.log').open('a', encoding='utf-8', buffering=1) as log:
-        sys.stdout = sys.stderr = log
-        try:
-            run()
-        except Exception as error:
-            traceback.print_exc()
-            notice(f'{error}\n详细记录见 desktop\\window.log。')
+    try:
+        if portable.ENABLED:
+            portable.initialize()
+        log_path = (portable.USER if portable.ENABLED else HERE)/'window.log'
+        with log_path.open('a', encoding='utf-8', buffering=1) as log:
+            sys.stdout = sys.stderr = log
+            try:
+                run()
+            except Exception as error:
+                traceback.print_exc()
+                notice(f'{error}\n详细记录见 {log_path.parent.name}\\window.log。')
+    except Exception as error:
+        notice(f'无法创建本机数据目录。请完整解压到可写位置。\n{error}')

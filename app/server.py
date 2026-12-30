@@ -23,7 +23,9 @@ from vector_store import prepare_vectors,recovery_status,is_index_error,mark_ind
 from reranking import reranker
 from retrieval_context import retrieve_dense,ContextBuilder
 
-def create_app(start_worker=True):
+def create_app(start_worker=True, *, portable_root=None):
+    if portable_root is not None and (portable_root != Path.cwd() or DATA != portable_root/'userdata/library'):
+        raise ValueError('Unexpected portable data directory')
     acquire_service_lock(DATA)
     initialize()
     from backend.models.database import initialize_learning_schema
@@ -262,7 +264,8 @@ def create_app(start_worker=True):
             if previous and previous['status'] in materials.REMOVED:
                 raise ValueError('相同资料尚未清理完成，请先核对删除结果')
             if previous:path.unlink();return jsonify(duplicate=True,document=document(previous)),200
-            with db() as c:c.execute('INSERT INTO documents(id,name,path,sha,size,status,stage,created_at) VALUES(?,?,?,?,?,?,?,?)',(id,name,str(path),digest,path.stat().st_size,'queued','等待处理',now()))
+            stored_path = path.relative_to(portable_root) if portable_root is not None else path
+            with db() as c:c.execute('INSERT INTO documents(id,name,path,sha,size,status,stage,created_at) VALUES(?,?,?,?,?,?,?,?)',(id,name,str(stored_path),digest,path.stat().st_size,'queued','等待处理',now()))
         except zipfile.BadZipFile:
             path.unlink(missing_ok=True)
             raise ValueError('文档格式无效或已损坏，请确认文件后重新上传') from None

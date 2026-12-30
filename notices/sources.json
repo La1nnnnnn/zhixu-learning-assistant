@@ -1,0 +1,59 @@
+{
+  "archive": "Zhixu-portable-beta1-third-party-source.zip",
+  "sources": {
+    "pymupdf-2.2.tar.gz": {
+      "url": "https://files.pythonhosted.org/packages/a9/c5/25a5e7d63224bece0196207ab3e8f300abcd079051a79447be370d387e02/pymupdf-2.2.tar.gz",
+      "sha256": "593ad37f814496e359dea5c4d7532856842988bf35320cb3e25d03e9438ae236"
+    },
+    "mupdf-1.28.6-source.tar.gz": {
+      "url": "https://mupdf.com/downloads/archive/mupdf-1.28.6-source.tar.gz",
+      "sha256": "dc85000640a45d90ca9b77b061f6ca67cce0c4d4fbecf8819647baf573eef101"
+    },
+    "layout-git.tar.gz": {
+      "url": "https://codeload.github.com/ArtifexSoftware/pymupdf_layout/tar.gz/6f009fbf65901119893c25c45632d067d0eb9a89",
+      "sha256": "839edec9d13140ec6a8a5f356a4892c93d767c790969c3af09168d831230de2b"
+    },
+    "4llm-git.tar.gz": {
+      "url": "https://codeload.github.com/pymupdf/PyMuPDF4LLM/tar.gz/5f481eb8c89919ed83c23de0989cca0661a8055d",
+      "sha256": "02f29d6d1a3adc1ac28752c653fca96071c680d8ed4dab4d6878d808b7a5bbb5"
+    },
+    "certifi-2026.11.20.tar.gz": {
+      "url": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz",
+      "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e"
+    },
+    "orjson-3.13.0.tar.gz": {
+      "url": "https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz",
+      "sha256": "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f"
+    },
+    "tqdm-4.70.1.tar.gz": {
+      "url": "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz",
+      "sha256": "cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4"
+    },
+    "proxy_tools-0.1.0.tar.gz": {
+      "url": "https://files.pythonhosted.org/packages/f2/cf/77d3e19b7fabd03895caca7857ef51e4c409e0ca6b37ee6e9f7daa50b642/proxy_tools-0.1.0.tar.gz",
+      "sha256": "ccb3751f529c047e2d8a58440d86b205303cf0fe8146f784d1cbcd94f0a28010"
+    }
+  },
+  "notices": {
+    "proxy-license.txt": "a428fb8a2e762af3eb0a6edbbb88e9b42ccfee80fd9b423958bcacf9b9abbfe4",
+    "SDK-LICENSE.txt": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
+    "SDK-NOTICE.txt": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90",
+    "4llm-LICENSE.txt": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "layout-LICENSE.txt": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "PyMuPDF-COPYING.txt": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+    "MuPDF-COPYING.txt": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+  },
+  "sdk_version": "1.0.3856.49",
+  "sdk_url": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3856.49/microsoft.web.webview2.1.0.3856.49.nupkg",
+  "sdk_hashes": {
+    "desktop/deps/webview/lib/Microsoft.Web.WebView2.Core.dll": "8219a3135436c147f8eb02fb831e99596103eebc18b6d7b794ca93f4c67018a2",
+    "desktop/deps/webview/lib/Microsoft.Web.WebView2.WinForms.dll": "c48f8d729dc531288d2c53a6241effe7922ed1b947850b2442008a945c098c48",
+    "desktop/deps/webview/lib/runtimes/win-arm64/native/WebView2Loader.dll": "0937030efc718f3da77c5e0978fb5046e381d0bb7b01acaad31a535a1b588a33",
+    "desktop/deps/webview/lib/runtimes/win-x64/native/WebView2Loader.dll": "eb5335edeaa6f2122c044e82aab2351dc8c9b4e0fe5e578c71922fb61be285e7",
+    "desktop/deps/webview/lib/runtimes/win-x86/native/WebView2Loader.dll": "04814b2c59314c6452d61b821a4a3a5c5f8e8577b55b985f6a7a4b59f8907ec5"
+  },
+  "models": {
+    "bge-small-zh-v1.5": "https://huggingface.co/api/models/Xenova/bge-small-zh-v1.5/revision/75c43b069aac4d136ba6bc1122f995fedcfd2781?blobs=true",
+    "bge-reranker-base": "https://huggingface.co/api/models/Xenova/bge-reranker-base/revision/280bcc27a84e0b898c251e06fddb25171bd9b101?blobs=true"
+  }
+}
